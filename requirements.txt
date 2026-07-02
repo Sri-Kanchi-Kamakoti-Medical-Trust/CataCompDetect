@@ -1,0 +1,11 @@
+torch==2.7.1
+torchvision==0.22.1
+git+https://github.com/facebookresearch/sam2.git
+pandas
+tqdm
+matplotlib
+opencv-python
+scipy
+openai
+azure-identity
+scikit-learn

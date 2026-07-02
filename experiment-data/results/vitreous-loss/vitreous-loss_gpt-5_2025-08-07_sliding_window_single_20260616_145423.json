@@ -1,0 +1,978 @@
+{
+  "name": "Vitreous Loss Detection",
+  "timestamp": "2026-06-16 13:46:45",
+  "risk_scoring": {
+    "method": "sliding_window",
+    "num_intervals": 6,
+    "window_size": 10,
+    "threshold": 1.1,
+    "max_occurrences": 5
+  },
+  "vlm": {
+    "model": "gpt-5_2025-08-07",
+    "frames_to_pass": "single",
+    "prompt": "Classify this frame for Vitreous Loss (VL)."
+  },
+  "data": {
+    "total_videos": 51,
+    "split": "val"
+  },
+  "results": {
+    "catacomp-val-001_vitreous_loss.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-001_vitreous_loss.mp4",
+          "window_start": 176,
+          "window_end": 176,
+          "key_frame": 176,
+          "score": 1.103097977085337,
+          "interval": [
+            0,
+            60.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil appears near-round without an apex or peaking\",\n    \"Uniform salmon-pink fundal red reflex fills the pupil evenly\",\n    \"No fibrillar, linear clear/white strands visible\",\n    \"No focal or crescent retro-red glow behind the iris\",\n    \"No instrument contacting iris and no iris prolapse features\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": true,\n      \"character\": \"uniform-fundal\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\"]\n  },\n  \"notes\": \"Step 6 — Normal pupil with uniform fundal red reflex; no strands or PCR signs. Sensitivity-first applied but mechanical exclusion not required.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-002_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-003_vitreous_loss.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-003_vitreous_loss.mp4",
+          "window_start": 133,
+          "window_end": 134,
+          "key_frame": 134,
+          "score": 1.1931457939546781,
+          "interval": [
+            0,
+            60.0
+          ],
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Severely blurred frame with glare; ocular structures including pupil and wound are not discernible\",\n    \"No identifiable fibrillar strands or retro-red glow can be confirmed due to poor visualization\",\n    \"Cannot assess iris contour or instrument contact at the pupil margin\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"indeterminate\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Unable to apply steps due to non-diagnostic frame; no positive VL signs visible. Sensitivity-first approach favors 'Unsure' over 'No' when visualization is inadequate.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-003_vitreous_loss.mp4",
+          "window_start": 669,
+          "window_end": 674,
+          "key_frame": 674,
+          "score": 1.125031824876682,
+          "interval": [
+            60,
+            120.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil appears near-round without tear-drop or elliptic peaking\",\n    \"No clear/white fibrillar strands visible anywhere within the pupil or at the margin\",\n    \"No focal crescent or asymmetric retro-red glow; any reflex is diffuse and likely glare\",\n    \"Lens appears dense/brunescent, which can mute the red reflex and does not indicate PCR\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": true,\n      \"character\": \"indeterminate\",\n      \"brunescent_lens_present\": true\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Step 6 applied: round pupil with no strands or PCR signs. Confidence downgraded due to blur and glare; brunescent lens noted to avoid misclassifying muted reflex as a PCR sign.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-004_vitreous_loss.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-004_vitreous_loss.mp4",
+          "window_start": 2586,
+          "window_end": 2606,
+          "key_frame": 2595,
+          "score": 1.1155066311925506,
+          "interval": [
+            120,
+            180.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Uniform salmon-pink fundal glow fills the pupil evenly — consistent with normal red reflex, not focal retro-red glow\",\n    \"No clear/white fibrillar thread-like material or 'pearls on a string' visible anywhere in the pupil\",\n    \"Pupil contour appears broadly round/ovoid without a sharp apex or traction-directed peaking\",\n    \"No instrument contact at the iris margin and no visible iris prolapse toward a wound\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": true,\n      \"character\": \"uniform-fundal\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\"]\n  },\n  \"notes\": \"Step 6 applied: normal uniform fundal red reflex with no strands or PCR sign. Sensitivity-first maintained but no positive VL indicators detected; confidence tempered by image blur/glare.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-004_vitreous_loss.mp4",
+          "window_start": 2530,
+          "window_end": 2551,
+          "key_frame": 2546,
+          "score": 1.112172103149451,
+          "interval": [
+            0,
+            60.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil appears near-round without a sharp tear-drop apex\",\n    \"Uniform salmon-pink fundal red reflex fills the pupil evenly — not focal or crescentic\",\n    \"No clear/white fibrillar threads or 'pearls on a string' visible\",\n    \"No instrument contacting the iris apex and no iris prolapse toward a wound seen\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": true,\n      \"character\": \"uniform-fundal\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\"]\n  },\n  \"notes\": \"Step 6 (Normal Pupil) was decisive. Sensitivity-first approach applied, but absence of strands and presence of a uniform fundal red reflex supports a 'No' classification.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-005_vitreous_loss.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-005_vitreous_loss.mp4",
+          "window_start": 63,
+          "window_end": 68,
+          "key_frame": 67,
+          "score": 1.1081390268823377,
+          "interval": [
+            120,
+            180.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil appears near-round without tear-drop or elliptical peaking\",\n    \"No fibrillar clear/white strands or 'pearls on a string' visible\",\n    \"No focal asymmetric retro-red glow observed behind the iris\",\n    \"No iris prolapse toward a wound and no instrument contacting an apex\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Step 6 applied: normal-appearing round pupil with no strands or PCR signs. Sensitivity bias acknowledged, but poor image quality limits detection; confidence downgraded.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-006_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-007_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-008_vitreous_loss.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-008_vitreous_loss.mp4",
+          "window_start": 279,
+          "window_end": 279,
+          "key_frame": 279,
+          "score": 1.1529603341321937,
+          "interval": [
+            120,
+            180.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \">40% of the pupil field is obscured by a white/gray amorphous cloud with bulk-sheet morphology, consistent with lens cortex/OVD plume rather than fibrillar vitreous\",\n    \"No linear thread-like strands or 'pearls-on-a-string' microbubbles are visible anywhere in the frame\",\n    \"No focal retro-red glow behind the iris plane is discernible\",\n    \"No iris peaking or wound-directed prolapse seen; no instrument contact at any apex\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"indeterminate\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"glare\", \"blur\", \"partial_view\"]\n  },\n  \"notes\": \"Step 1 Quality Gate Exception applied: obscuration is attributable to lens matter/OVD with no fibrillar texture or PCR signs. Mechanical-exclusion filter used to avoid false VL.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-008_vitreous_loss.mp4",
+          "window_start": 316,
+          "window_end": 316,
+          "key_frame": 316,
+          "score": 1.150664999564676,
+          "interval": [
+            120,
+            180.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \">40% of the pupil view is obscured by white, fluffy, amorphous material consistent with lens cortex/OVD bulk mass\",\n    \"No fibrillar, linear, clear/white strands or 'pearls on a string' pattern are visible\",\n    \"No focal retro-red glow; red reflex is not discernible in this hazy frame\",\n    \"No iris peaking or wound-directed pigmented tissue is identifiable\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Step 1 Quality Gate applied: the obscuration appears to be lens matter/OVD without fibrillar texture or PCR signs. Sensitivity bias acknowledged but mechanical-exclusion used due to identifiable amorphous material.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-008_vitreous_loss.mp4",
+          "window_start": 229,
+          "window_end": 239,
+          "key_frame": 229,
+          "score": 1.1368462170045506,
+          "interval": [
+            120,
+            180.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \">40% of the pupil is obscured by white, amorphous, bulk-sheet material consistent with lens cortex/OVD\",\n    \"No fibrillar, thread-like strands are visible anywhere in the frame\",\n    \"No focal, asymmetric retro-red glow suggesting a PC rent is present\",\n    \"No iris peaking or wound-directed pigmented prolapse is seen\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Step 1 Quality Gate Exception applied: obscuration is attributable to lens/OVD material without fibrillar texture or PCR signs; mechanical-exclusion favored despite poor visibility.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-008_vitreous_loss.mp4",
+          "window_start": 331,
+          "window_end": 331,
+          "key_frame": 331,
+          "score": 1.11884352618285,
+          "interval": [
+            120,
+            180.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil view is largely obscured by fluffy, amorphous, sheet-like material consistent with lens cortex/OVD\",\n    \"No linear fibrillar clear/white strands or 'pearls on a string' pattern are seen\",\n    \"No focal asymmetric retro-red glow suggesting a posterior capsule rent\",\n    \"The obscuration morphology moves/appears as a bulk mass rather than discrete threads\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Step 1 Quality Gate Exception applied: >40% of the pupil is obscured by amorphous lens/OVD material with no fibrillar strands and no retro-red glow — mechanical exclusion over sensitivity.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-009_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-010_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-011_vitreous_loss.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-011_vitreous_loss.mp4",
+          "window_start": 0,
+          "window_end": 1,
+          "key_frame": 0,
+          "score": 1.1507980681857903,
+          "interval": [
+            -60,
+            0.0
+          ],
+          "response": "{\n  \"label\": \"Yes\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"3 o'clock sector (right side of pupil)\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Localized red/orange bright patch confined to the right sector behind the iris plane, not filling the entire pupil\",\n    \"Reflex is focal-asymmetric rather than uniform fundal glow\",\n    \"No dense brunescent lens pattern causing global muted reflex\",\n    \"No visible fibrillar strands or pigmented iris prolapse to explain findings; retro-red glow alone suggests PC rent\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": true,\n      \"character\": \"focal-asymmetric\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": true\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\"]\n  },\n  \"notes\": \"Decisive at Step 2 based on focal retro-red glow. Sensitivity-first applied; confidence tempered by blur and glare but absence of brunescent lens features supports classification.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-011_vitreous_loss.mp4",
+          "window_start": 507,
+          "window_end": 544,
+          "key_frame": 529,
+          "score": 1.119983699092968,
+          "interval": [
+            -60,
+            0.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil margin appears near-round without a sharp apex or tear-drop deformity\",\n    \"No clear/white fibrillar thread-like strands emanating from the pupil or posterior capsule region\",\n    \"Visible linear features are smooth/amorphous and consistent with reflection/OVD sheet, not vitreous fibers\",\n    \"No focal asymmetric retro-red glow behind the iris\",\n    \"No instrument tip contacting the iris apex and no iris prolapse toward a wound\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"indeterminate\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"partial_view\"]\n  },\n  \"notes\": \"Step 6 — normal/near-round pupil with no VL signs. Sensitivity-bias maintained, but poor image quality limits confidence.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-011_vitreous_loss.mp4",
+          "window_start": 12,
+          "window_end": 17,
+          "key_frame": 17,
+          "score": 1.1181249133957036,
+          "interval": [
+            -60,
+            0.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil appears near-round without a sharp apex or tear-drop deformity\",\n    \"No clear/white fibrillar strands or 'pearls on a string' visible\",\n    \"Red glow within pupil is diffuse and uniform, consistent with normal fundal reflex, not focal retro-red glow\",\n    \"No iris prolapse toward a wound and no instrument contacting the iris apex\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": true,\n      \"character\": \"uniform-fundal\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"partial_view\"]\n  },\n  \"notes\": \"Step 6 (Normal Pupil) applied. Sensitivity-first checked for strands and retro-red glow; none seen. Confidence lowered due to blur and limited view.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-011_vitreous_loss.mp4",
+          "window_start": 113,
+          "window_end": 113,
+          "key_frame": 113,
+          "score": 1.1101610413439849,
+          "interval": [
+            -60,
+            0.0
+          ],
+          "response": "{\n  \"label\": \"Yes\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"5–6 o'clock\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Focal asymmetric red/orange brightening behind the iris plane inferiorly, consistent with retro-red glow\",\n    \"No dense brunescent lens appearance to explain a peripheral glow artifact\",\n    \"No instrument contacting the iris apex or wound-directed iris prolapse seen\",\n    \"Pupil shows a tear-drop notch inferiorly, aligning with sectoral brightening suggestive of PCR-related traction rather than uniform fundal reflex\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"tear-drop\",\n    \"pupil_apex_sharp\": true,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": true,\n      \"character\": \"focal-asymmetric\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": true\n    },\n    \"frame_quality_issues\": [\"blur\", \"partial_view\"]\n  },\n  \"notes\": \"Step 2 was decisive: focal asymmetric retro-red glow without brunescent lens, suggesting PCR and likely VL. Sensitivity-first bias applied due to low-quality frame.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-011_vitreous_loss.mp4",
+          "window_start": 212,
+          "window_end": 247,
+          "key_frame": 235,
+          "score": 1.1092502533303048,
+          "interval": [
+            -60,
+            0.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil appears near-round without a tear-drop or sharp apex\",\n    \"No fibrillar, linear clear/white strands visible within the pupil or emanating from the margin\",\n    \"No focal, asymmetric retro-red glow suggesting a posterior capsule rent\",\n    \"No instrument tip contacting the iris and no iris prolapse toward a wound\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"indeterminate\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"partial_view\", \"glare\"]\n  },\n  \"notes\": \"Step 6 applied: normal pupil with no VL-positive signs. Sensitivity-first approach acknowledged, but absence of strands or PCR indicators leads to a 'No' with low confidence due to poor image quality.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-012_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-013_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-014_vitreous_loss.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-014_vitreous_loss.mp4",
+          "window_start": 797,
+          "window_end": 799,
+          "key_frame": 799,
+          "score": 1.110285514948887,
+          "interval": [
+            0,
+            60.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil margin appears near-round without a distinct tear-drop apex\",\n    \"No clear/white fibrillar strands or 'pearls on a string' visible anywhere in the pupil or at the margin\",\n    \"Red reflex within the pupil is diffuse and uniform rather than focal/asymmetric\",\n    \"No instrument contact at the iris apex and no iris prolapse toward a wound seen in this frame\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": true,\n      \"character\": \"uniform-fundal\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"low-contrast\"]\n  },\n  \"notes\": \"Step 6 applied: pupil appears round with no strands or PCR signs. Sensitivity bias acknowledged, but poor image quality prevents confirming any VL features.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-015_vitreous_loss.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-015_vitreous_loss.mp4",
+          "window_start": 315,
+          "window_end": 315,
+          "key_frame": 315,
+          "score": 1.1025540438207762,
+          "interval": [
+            0,
+            60.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"High\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil is near-round without a tear-drop or sharp apex\",\n    \"No clear/white fibrillar threads visible anywhere in the anterior chamber or at the pupil margin\",\n    \"Red reflex fills the pupil uniformly (diffuse salmon-pink), not focal or crescentic behind the iris\",\n    \"Instrument present but not deforming the iris; no instrument-iris apex contact\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": true,\n      \"character\": \"uniform-fundal\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\"]\n  },\n  \"notes\": \"Decisive at Step 6: normal round pupil with uniform fundal reflex and no strands or PCR signs. Mechanical exclusion not required; sensitivity bias maintained but no VL features present.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-015_vitreous_loss.mp4",
+          "window_start": 673,
+          "window_end": 673,
+          "key_frame": 673,
+          "score": 1.1020123347341908,
+          "interval": [
+            -180,
+            -120.0
+          ],
+          "response": "{\n  \"label\": \"Yes\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"5–6 o'clock (inferior-right pupil margin)\",\n  \"mechanical_attribution\": \"Spontaneous\",\n  \"reasons\": [\n    \"A thin clear fibrillar strand is visible emanating from the inferior-right pupil margin and curling into the anterior chamber\",\n    \"Strand morphology is linear/wispy, not a smooth amorphous OVD sheet or fluffy cortex\",\n    \"No pigmented iris tissue at the apex of the feature, excluding iris prolapse\",\n    \"Fundal glow appears uniform across the pupil, with no focal retro-red crescent suggesting PCR\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": true,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"clear\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": true,\n      \"character\": \"uniform-fundal\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"none\"]\n  },\n  \"notes\": \"Decisive at Step 2 based on visible vitreous strand. Sensitivity-first applied; no mechanical explanation (instrument or iris prolapse) present.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-016_vitreous_loss.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-016_vitreous_loss.mp4",
+          "window_start": 910,
+          "window_end": 916,
+          "key_frame": 912,
+          "score": 1.1190651325732095,
+          "interval": [
+            -180,
+            -120.0
+          ],
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"6–7 o'clock\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil shows tear-drop peaking inferiorly (6–7 o'clock)\",\n    \"No instrument tip in contact with the apex to explain deformity\",\n    \"Apex tissue appears pigmented (iris-colored), not clear/white strands\",\n    \"No fibrillar vitreous threads visible\",\n    \"Red reflex appears uniform, without focal retro-red glow\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"tear-drop\",\n    \"pupil_apex_sharp\": true,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"pigmented\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": true,\n      \"character\": \"uniform-fundal\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\"]\n  },\n  \"notes\": \"No strands or PCR signs (Step 2). Tear-drop peaking noted but apex tissue is pigmented, not clear; wound context is not visible, so peaking cannot be confidently attributed to iris prolapse or vitreous traction. Sensitivity-first stance yields Unsure.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-017_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-018_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-019_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-020_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-021_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-022_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-023_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-024_vitreous_loss.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-024_vitreous_loss.mp4",
+          "window_start": 230,
+          "window_end": 234,
+          "key_frame": 232,
+          "score": 1.1070547146996148,
+          "interval": [
+            -120,
+            -60.0
+          ],
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Frame is heavily blurred/zoomed with glare; pupil margin and posterior capsule are not clearly discernible\",\n    \"No definite fibrillar, linear clear/white strands identifiable\",\n    \"No focal asymmetric retro-red glow visible behind the iris plane\",\n    \"Observed material appears smooth/amorphous (consistent with OVD/corneal edema or optical artifact), not thread-like\",\n    \"Unable to assess for iris peaking or wound-directed prolapse due to partial view\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Insufficient visual detail to apply Steps 2–5 confidently. Sensitivity-first bias applied → Unsure rather than No.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-025_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-026_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-027_vitreous_loss.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-027_vitreous_loss.mp4",
+          "window_start": 415,
+          "window_end": 422,
+          "key_frame": 416,
+          "score": 1.1062511617667834,
+          "interval": [
+            -180,
+            -120.0
+          ],
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil appears near-round without a tear-drop or ellipse deformity\",\n    \"No instrument tip contacting the iris apex and no wound-directed iris prolapse visible\",\n    \"Red reflex looks uniform rather than focal-asymmetric; no retro-red glow\",\n    \"A single thin vertical bright line at ~2–3 o'clock could represent corneal reflection/fold or optical glare; lacks clear fibrillar texture and 'pearls on a string'\",\n    \"Discrete bubbles present but not aligned along a linear strand\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": true,\n      \"character\": \"uniform-fundal\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"glare\", \"blur\"]\n  },\n  \"notes\": \"Step 2 evaluation did not show definitive vitreous strands or retro-red glow. Due to a possible linear artifact and image quality, a sensitivity-first approach yields Unsure rather than No.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-028_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-029_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-030_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-031_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-032_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-033_vitreous_loss.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-033_vitreous_loss.mp4",
+          "window_start": 1258,
+          "window_end": 1259,
+          "key_frame": 1259,
+          "score": 1.1316930981141549,
+          "interval": [
+            120,
+            180.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil appears near-round without a sharp tear-drop apex\",\n    \"No clear/white fibrillar strands visible emanating from the pupil margin or posterior capsule\",\n    \"No focal asymmetric retro-red glow behind the iris; reflex is muted/absent and consistent with a dense/brunescent lens\",\n    \"No instrument contacting the iris apex and no iris prolapse toward a wound seen\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": true\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Applied Step 6 (normal pupil shape with no strands and no PCR signs). Confidence downgraded due to poor image quality and partial view; sensitivity bias maintained.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-033_vitreous_loss.mp4",
+          "window_start": 1284,
+          "window_end": 1302,
+          "key_frame": 1287,
+          "score": 1.128343419664059,
+          "interval": [
+            120,
+            180.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil outline appears near-round without a sharp apex or tear-drop shape\",\n    \"No clear/white fibrillar strands emanating from the pupil margin or posterior capsule region\",\n    \"No focal asymmetric retro-red glow behind the iris; illumination is a uniform reflection without crescent brightening\",\n    \"No instrument tip contacting the iris apex and no visible iris prolapse toward a wound\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\"]\n  },\n  \"notes\": \"Step 6 applied: near-round pupil with no strands and no PCR signs. Sensitivity-first bias maintained but no positive VL features identified.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-033_vitreous_loss.mp4",
+          "window_start": 1312,
+          "window_end": 1325,
+          "key_frame": 1318,
+          "score": 1.1232235877555092,
+          "interval": [
+            120,
+            180.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"No fibrillar clear/white thread-like material visible within the pupil or emanating from the margin\",\n    \"Pupil contour appears near-round without a sharp apex or tear-drop peaking\",\n    \"No focal asymmetric retro-red glow; background appears uniformly dim/brunescent rather than a crescent behind the iris\",\n    \"Peripheral blood staining does not show strand morphology and does not extend into the anterior chamber as threads\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": true\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\"]\n  },\n  \"notes\": \"Decisive at Step 6: round pupil with no strands and no PCR signs. Sensitivity-first maintained, but no positive VL indicators detected.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-033_vitreous_loss.mp4",
+          "window_start": 3107,
+          "window_end": 3116,
+          "key_frame": 3109,
+          "score": 1.1232219624523365,
+          "interval": [
+            120,
+            180.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil appears near-round without tear-drop or elliptical peaking\",\n    \"No clear/white fibrillar strands or 'pearls on a string' visible\",\n    \"No focal, asymmetric retro-red glow behind the iris; central bright area is specular glare\",\n    \"No iris prolapse toward a wound and no instrument contacting the iris apex\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"indeterminate\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"glare\", \"blur\", \"partial_view\"]\n  },\n  \"notes\": \"Step 6 applied: near-round pupil with no strands or PCR signs. Sensitivity-first approach acknowledged but quality limitations lowered confidence.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-033_vitreous_loss.mp4",
+          "window_start": 1353,
+          "window_end": 1363,
+          "key_frame": 1360,
+          "score": 1.1231224360418663,
+          "interval": [
+            120,
+            180.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil appears near-round without a sharp apex or tear-drop deformity\",\n    \"No clear/white fibrillar strands emanating from the pupil margin or posterior capsule region\",\n    \"Intra-pupillary view shows smooth, amorphous surfaces and debris without strand-like texture (consistent with lens/OVD or sediment, not vitreous)\",\n    \"No focal asymmetric retro-red glow behind the iris; fundal reflex is muted/absent rather than crescentic brightening\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\"]\n  },\n  \"notes\": \"Decisive at Step 6 (normal round pupil, no strands, no PCR signs). Sensitivity-first applied but no positive VL indicators detected.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-034_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-035_vitreous_loss.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-035_vitreous_loss.mp4",
+          "window_start": 4661,
+          "window_end": 4661,
+          "key_frame": 4661,
+          "score": 1.1061825888846266,
+          "interval": [
+            -120,
+            -60.0
+          ],
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Severely blurred frame with no discernible pupil or intraocular structures\",\n    \"No visible fibrillar strands or retro-red glow can be assessed\",\n    \"No iris peaking or instrument contact can be confirmed due to lack of anatomical visibility\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"indeterminate\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\"]\n  },\n  \"notes\": \"Unable to apply classification steps due to non-diagnostic, blurred frame; sensitivity bias retained by avoiding false reassurance.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-036_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-037_vitreous_loss.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-037_vitreous_loss.mp4",
+          "window_start": 316,
+          "window_end": 317,
+          "key_frame": 317,
+          "score": 1.2742888970248865,
+          "interval": [
+            60,
+            120.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil appears near-round without a sharp apex or tear-drop deformity\",\n    \"No fibrillar clear/white strands visible within the anterior chamber\",\n    \"Red/orange glow is diffuse and uniform across the pupil, consistent with normal fundal red reflex rather than focal retro-red glow\",\n    \"Instrument tip present but no direct contact with an iris apex and no deformation attributable to the instrument\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": true,\n      \"character\": \"uniform-fundal\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Step 6 (normal pupil) was decisive. No positive VL signs seen; applied mechanical-exclusion for instrument presence without apex contact and maintained sensitivity by checking for strands and focal retro-red glow.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-037_vitreous_loss.mp4",
+          "window_start": 34,
+          "window_end": 43,
+          "key_frame": 36,
+          "score": 1.112749143102161,
+          "interval": [
+            -180,
+            -120.0
+          ],
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"No clear fibrillar, linear vitreous strands visible; image too blurred to confidently exclude fine threads\",\n    \"No focal, asymmetric retro-red glow detected behind the iris; glare makes reflex assessment indeterminate\",\n    \"Pupil appears near-round without a sharp apex or tear-drop deformity\",\n    \"Instrument is visible near the limbus but not in direct contact with any iris apex\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"indeterminate\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"No positive VL signs were confidently visible, but significant blur and glare prevent reliable exclusion of fine strands or PCR indicators. Sensitivity bias applied—classified as Unsure rather than No.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-037_vitreous_loss.mp4",
+          "window_start": 431,
+          "window_end": 444,
+          "key_frame": 444,
+          "score": 1.107396000964116,
+          "interval": [
+            -180,
+            -120.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"High\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Uniform salmon-pink fundal glow fills the pupil evenly — consistent with normal red reflex, not focal retro-red glow\",\n    \"No fibrillar, clear/white thread-like material visible anywhere in the pupil or anterior chamber\",\n    \"Pupil contour appears near-round without a sharp apex or tear-drop deformation\",\n    \"No instrument tip contacting the iris and no iris prolapse toward a wound\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": true,\n      \"character\": \"uniform-fundal\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"glare\", \"blur\"]\n  },\n  \"notes\": \"Step 6 applied. False-positive anchor: uniform fundal glow is not retro-red glow; no strands or PCR signs observed.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-038_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-039_vitreous_loss.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-039_vitreous_loss.mp4",
+          "window_start": 1823,
+          "window_end": 1824,
+          "key_frame": 1823,
+          "score": 1.1048738340054745,
+          "interval": [
+            -180,
+            -120.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Uniform salmon-pink fundal glow across the entire pupil, consistent with normal red reflex and not focal retro-red glow\",\n    \"No fibrillar, linear clear/white strands or 'pearls on a string' pattern visible anywhere in the frame\",\n    \"Surface ripples/sheets appear smooth and amorphous, consistent with OVD or corneal folds rather than vitreous strands\",\n    \"Pupil does not show a tear-drop apex or spontaneous peaking away from a wound\",\n    \"Instrument tip visible superiorly but not in contact with iris apex; near-round pupil likely instrument artifact rather than VL\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": true,\n      \"character\": \"uniform-fundal\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Step 6 applied: normal red reflex and absence of strands or PCR signs. Mechanical-exclusion applied for nearby instrument without iris apex contact.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-040_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-041_vitreous_loss.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-041_vitreous_loss.mp4",
+          "window_start": 1010,
+          "window_end": 1010,
+          "key_frame": 1010,
+          "score": 1.1856173624735313,
+          "interval": [
+            60,
+            120.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil appears near-round without tear-drop or elliptical peaking\",\n    \"No clear/white fibrillar strands visible within the pupil or at the margin\",\n    \"No focal asymmetric retro-red glow suggestive of PCR; only specular reflections seen\",\n    \"No iris prolapse toward a wound and no instrument contacting the iris apex\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"low_resolution\", \"glare\"]\n  },\n  \"notes\": \"Step 6 — Normal pupil with no VL signs. Confidence reduced due to poor image quality.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-041_vitreous_loss.mp4",
+          "window_start": 996,
+          "window_end": 996,
+          "key_frame": 996,
+          "score": 1.1308773291075713,
+          "interval": [
+            60,
+            120.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil appears near-round without tear-drop or elliptical peaking\",\n    \"No clear/white fibrillar strands seen emanating from the pupil margin or posterior capsule\",\n    \"No focal, crescent retro-red glow behind the iris; reflections appear corneal/optical\",\n    \"No iris prolapse toward a wound and no instrument contacting an apex\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"indeterminate\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Step 6: Normal-appearing round pupil with no strands and no PCR signs. Sensitivity maintained but confidence downgraded due to poor, low-detail frame.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-041_vitreous_loss.mp4",
+          "window_start": 865,
+          "window_end": 868,
+          "key_frame": 865,
+          "score": 1.1190309934924056,
+          "interval": [
+            -60,
+            0.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil appears near-round without a tear-drop or ellipse\",\n    \"No clear/white fibrillar strands are visible emanating from the pupil margin or posterior capsule region\",\n    \"No focal asymmetric retro-red glow; visible highlights are microscope light reflections, not PCR signs\",\n    \"No iris prolapse toward a wound is seen\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"indeterminate\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Step 6 applied: near-round pupil with no strands or PCR signs. Sensitivity bias acknowledged but downgraded confidence due to poor image quality and partial view.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-042_vitreous_loss.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-042_vitreous_loss.mp4",
+          "window_start": 1169,
+          "window_end": 1170,
+          "key_frame": 1170,
+          "score": 1.167870782654846,
+          "interval": [
+            60,
+            120.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil appears near-round without a tear-drop or sharp apex\",\n    \"No clear/white fibrillar strands visible within or emanating from the pupil margin\",\n    \"Bright area is a specular glare/illumination artifact, not 'pearls on a string'\",\n    \"No focal asymmetric retro-red glow suggestive of a posterior capsule rent\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Step 6 applied: near-round pupil without strands or PCR signs. Sensitivity bias acknowledged but image quality is poor, so confidence is low.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-042_vitreous_loss.mp4",
+          "window_start": 956,
+          "window_end": 962,
+          "key_frame": 959,
+          "score": 1.1280149922552452,
+          "interval": [
+            -120,
+            -60.0
+          ],
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Frame is heavily blurred; fine fibrillar texture cannot be resolved\",\n    \"Central white material appears amorphous/sheet-like and could be glare or OVD/cortex rather than distinct vitreous strands\",\n    \"Pupil outline appears oval but peaking apex is not clearly identifiable; no clear traction away from a wound is seen\",\n    \"No focal retro-red glow can be confirmed in this view\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"ellipse\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"indeterminate\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\"]\n  },\n  \"notes\": \"Step 2 not satisfied due to lack of resolvable fibrillar strands; Step 5 could not be applied because peaking/apex features are indistinct. Sensitivity-first bias maintained with an 'Unsure' label given the poor image quality.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-042_vitreous_loss.mp4",
+          "window_start": 457,
+          "window_end": 461,
+          "key_frame": 460,
+          "score": 1.1279949297395506,
+          "interval": [
+            120,
+            180.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"High\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"Instrument-induced\",\n  \"reasons\": [\n    \"Pupil appears near-round without a tear-drop or ellipsoid peaking\",\n    \"No clear/white fibrillar threads or 'pearls on a string' visible\",\n    \"No focal asymmetric retro-red glow behind the iris\",\n    \"Instrument tip visible in the anterior chamber; any minor contour changes are attributable to instrument presence, not vitreous traction\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"glare\", \"blur\"]\n  },\n  \"notes\": \"Step 6 (Normal Pupil) was decisive. False-positive anchor applied: near-round pupil with instrument in AC is not VL.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-042_vitreous_loss.mp4",
+          "window_start": 924,
+          "window_end": 939,
+          "key_frame": 938,
+          "score": 1.1183190575404984,
+          "interval": [
+            -120,
+            -60.0
+          ],
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Severe blur and glare obscure pupil margin and anterior chamber details\",\n    \"No clearly visible fibrillar, thread-like strands identifiable as vitreous\",\n    \"No focal retro-red glow can be assessed due to poor visualization\",\n    \"Pupil shape and any apex/peaking cannot be reliably determined from this frame\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"indeterminate\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Unable to apply Steps 2–5 confidently due to poor visualization; sensitivity-first bias leads to Unsure rather than No.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-042_vitreous_loss.mp4",
+          "window_start": 1061,
+          "window_end": 1069,
+          "key_frame": 1062,
+          "score": 1.1161236578849063,
+          "interval": [
+            -120,
+            -60.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil shows a uniform salmon-pink fundal glow across the aperture, consistent with normal red reflex and not focal retro-red glow\",\n    \"No fibrillar clear/white thread-like material or 'pearls on a string' seen anywhere in the pupil or at the margin\",\n    \"No tear-drop or sharply peaked pupil apex and no traction-directed deformity\",\n    \"No visible instrument contacting the iris and no iris prolapse features\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"ellipse\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": true,\n      \"character\": \"uniform-fundal\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Step 6: Normal pupil appearance with a uniform fundal glow; no strands or PCR signs. Sensitivity-first approach applied, but mechanical/optical artifacts do not suggest VL.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-043_vitreous_loss.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-043_vitreous_loss.mp4",
+          "window_start": 92,
+          "window_end": 99,
+          "key_frame": 95,
+          "score": 1.1068130166324557,
+          "interval": [
+            -180,
+            -120.0
+          ],
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"11–12 o'clock\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"A chain of small round microbubbles forms a near-linear arc in the superior sector, which can mimic 'pearls on a string'\",\n    \"No clearly visible fibrillar strand underlying the bubbles; morphology could be OVD/endothelial bubble artifact\",\n    \"Pupil appears near-round without a tear-drop/elliptic peaking and no instrument contact at any apex\",\n    \"No focal retro-red glow or other PCR signs detected\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\"]\n  },\n  \"notes\": \"Step 2 not satisfied as no definitive fibrillar strand is seen. Sensitivity bias applied due to a bubble chain suggestive of 'pearls on a string', but without a visible strand the classification remains Unsure.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-043_vitreous_loss.mp4",
+          "window_start": 1162,
+          "window_end": 1164,
+          "key_frame": 1162,
+          "score": 1.1025240850389215,
+          "interval": [
+            -180,
+            -120.0
+          ],
+          "response": "{\n  \"label\": \"Yes\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"6 o'clock (inferior pupil sector)\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"A focal crescent of bright red/orange glow is visible inferiorly behind the iris plane while the rest of the pupil remains dark\",\n    \"The brightening is asymmetric and localized, consistent with retro-red glow through a posterior capsule rent\",\n    \"No fibrillar vitreous strands are visible, but retro-red glow alone satisfies a positive VL sign\",\n    \"No instrument tip or iris prolapse is present to explain the finding mechanically\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": true,\n      \"character\": \"focal-asymmetric\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": true\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\"]\n  },\n  \"notes\": \"Step 2 was decisive: focal retro-red glow without brunescent artifact indicates PCR/VL. Sensitivity-first applied; confidence moderated due to blur.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-043_vitreous_loss.mp4",
+          "window_start": 102,
+          "window_end": 106,
+          "key_frame": 104,
+          "score": 1.101282033535943,
+          "interval": [
+            -180,
+            -120.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil appears near-round without tear-drop or elliptical peaking\",\n    \"No clear/white fibrillar strands visible within the pupil or at the margin\",\n    \"Red reflex appears diffuse and uniform rather than focal-asymmetric retro-red glow\",\n    \"No instrument contacting the iris apex and no iris prolapse toward a wound seen\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": true,\n      \"character\": \"uniform-fundal\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Step 6 applied: normal-appearing round pupil with no VL strands or PCR signs. Sensitivity bias acknowledged, but image lacks positive VL indicators; confidence downgraded due to poor image quality.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-044_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-045_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-046_vitreous_loss.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-046_vitreous_loss.mp4",
+          "window_start": 2935,
+          "window_end": 2987,
+          "key_frame": 2962,
+          "score": 1.1143111789913758,
+          "interval": [
+            -180,
+            -120.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil appears near-round without a sharp apex or tear-drop deformation\",\n    \"No clear/white fibrillar strands or 'pearls on a string' visible within the pupil or at the margin\",\n    \"No focal, asymmetric retro-red glow behind the iris; only a central specular light reflex\",\n    \"No instrument contacting the iris and no iris prolapse toward a wound evident\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Step 6 — Normal pupil: no strands or PCR signs detected. Sensitivity-first approach considered, but absence of positive VL features leads to 'No' with low confidence due to limited image quality.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-046_vitreous_loss.mp4",
+          "window_start": 2553,
+          "window_end": 2559,
+          "key_frame": 2557,
+          "score": 1.113868041641453,
+          "interval": [
+            -180,
+            -120.0
+          ],
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Limited, blurred, small crop with glare prevents reliable assessment of pupil margins and wound relation\",\n    \"No definite fibrillar clear/white strands visible within the pupil area\",\n    \"Bright central highlight appears as specular glare, not a focal red/orange retro-red glow\",\n    \"Pupil appears near-round without a clearly defined apex, but detail is insufficient to exclude subtle peaking or strands\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Insufficient visual detail to apply Steps 2–6 confidently; sensitivity bias invoked due to poor frame quality, resulting in 'Unsure'.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-046_vitreous_loss.mp4",
+          "window_start": 1968,
+          "window_end": 2046,
+          "key_frame": 2025,
+          "score": 1.11304071694793,
+          "interval": [
+            -180,
+            -120.0
+          ],
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Small cropped view shows a faint horizontal linear feature within the pupillary space but lacks clear fibrillar texture\",\n    \"No visible 'pearls on a string' microbubbles along the line to confirm vitreous strands\",\n    \"Feature does not clearly emanate from the pupil margin or posterior capsule region in this crop\",\n    \"No focal asymmetric retro-red glow detected; background reflex appears muted/grey rather than red-orange\",\n    \"Pupil margin appears slightly irregular but without a sharp apex or traction-directed peaking\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"ellipse\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"partial_view\", \"blur\", \"glare\"]\n  },\n  \"notes\": \"No definitive Step 2 positive signs; linear feature is ambiguous and could be optical reflection. Sensitivity-first approach yields 'Unsure' given limited, cropped view and absence of clear fibrillar strands or retro-red glow.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-046_vitreous_loss.mp4",
+          "window_start": 2664,
+          "window_end": 2674,
+          "key_frame": 2671,
+          "score": 1.109802222554474,
+          "interval": [
+            120,
+            180.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil appears near-round without tear-drop or eccentric peaking\",\n    \"No clear/white fibrillar strands visible emanating from the pupil margin or posterior capsule region\",\n    \"No focal, asymmetric retro-red glow; only a specular reflection is present\",\n    \"No instrument contacting the iris apex and no evidence of iris prolapse toward a wound\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Step 6 applied: normal-appearing round pupil with no strands or PCR signs. Sensitivity-first considered, but no positive VL indicators in this frame.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-046_vitreous_loss.mp4",
+          "window_start": 2450,
+          "window_end": 2481,
+          "key_frame": 2464,
+          "score": 1.1097731997408216,
+          "interval": [
+            -180,
+            -120.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil appears near-round without tear-drop or elliptical peaking\",\n    \"No clear/white fibrillar strands visible within the pupil or at the margin\",\n    \"No focal, asymmetric retro-red glow suggestive of a posterior capsule rent\",\n    \"No iris prolapse or instrument-induced deformation seen within this crop\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Step 6 (Normal Pupil) applied: round pupil with no strands and no PCR signs. Sensitivity-first approach maintained; quality limitations noted but no positive VL indicators present.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-047_vitreous_loss.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-047_vitreous_loss.mp4",
+          "window_start": 3935,
+          "window_end": 3942,
+          "key_frame": 3939,
+          "score": 1.1368808745726613,
+          "interval": [
+            -180,
+            -120.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil appears near-round without a sharp tear-drop apex\",\n    \"No clear/white fibrillar strands emanating from the pupil margin or posterior capsule\",\n    \"No focal, asymmetric retro-red glow; red reflex is muted/absent centrally due to dense brown lens\",\n    \"No visible iris prolapse toward a wound and no instrument contacting an apex\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": true\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Decisive at Step 6: near-round pupil with no strands or PCR signs. Brunescent lens artifact explains muted red reflex, avoiding false-positive retro-red glow.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-047_vitreous_loss.mp4",
+          "window_start": 1777,
+          "window_end": 1782,
+          "key_frame": 1781,
+          "score": 1.1277234890649392,
+          "interval": [
+            -180,
+            -120.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"No fibrillar, thread-like clear/white strands visible anywhere in the pupil or AC\",\n    \"No focal, asymmetric retro-red glow; overall reflex is absent/indeterminate due to glare\",\n    \"Pupil appears near-round without a sharp apex or tear-drop deformity\",\n    \"No instrument contacting the iris and no visible iris prolapse toward a wound\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Step 6 (Normal Pupil) applied: no strands or PCR signs detected. Sensitivity bias acknowledged, but poor image quality limits confidence.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-047_vitreous_loss.mp4",
+          "window_start": 5016,
+          "window_end": 5042,
+          "key_frame": 5016,
+          "score": 1.1262924920575412,
+          "interval": [
+            -180,
+            -120.0
+          ],
+          "response": "{\n  \"label\": \"Yes\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"6–7 o'clock (inferior pupil margin)\",\n  \"mechanical_attribution\": \"Spontaneous\",\n  \"reasons\": [\n    \"A thin clear/white linear filament emanates from the inferior pupil margin and extends into the anterior chamber, consistent with a vitreous strand\",\n    \"Additional faint wispy linear elements are seen on the right side of the pupil, reinforcing fibrillar texture\",\n    \"No instrument is touching the iris or apex to mechanically explain the feature\",\n    \"No pigmented, folded tissue at the wound to suggest iris prolapse\",\n    \"Appearance is thread-like rather than a smooth bulk sheet typical of OVD or fluid\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"ellipse\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": true,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"clear\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\"]\n  },\n  \"notes\": \"Decisive at Step 2: vitreous strand morphology observed. Sensitivity-first applied; no instrument or iris-prolapse features to mechanically attribute the finding.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-047_vitreous_loss.mp4",
+          "window_start": 4931,
+          "window_end": 4999,
+          "key_frame": 4970,
+          "score": 1.1244424701756903,
+          "interval": [
+            -180,
+            -120.0
+          ],
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"3 o'clock\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil appears tear-drop with a sharp apex at ~3 o'clock\",\n    \"No instrument tip visibly contacting the apex to explain the peaking mechanically\",\n    \"No definitive fibrillar clear/white strands; no 'pearls on a string' pattern identifiable\",\n    \"No focal retro-red glow behind the iris; central reflex is muted, likely due to a brunescent lens\",\n    \"Apex tissue at the peaking margin looks pigmented rather than clear/white, which argues against classic vitreous strand appearance\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"tear-drop\",\n    \"pupil_apex_sharp\": true,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"pigmented\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": true\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"partial_view\"]\n  },\n  \"notes\": \"Step 5 considered due to spontaneous peaking, but apex tissue appears pigmented and no strands were seen. Without instrument contact or PCR signs, classification remains Unsure with sensitivity bias retained.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-047_vitreous_loss.mp4",
+          "window_start": 1687,
+          "window_end": 1689,
+          "key_frame": 1689,
+          "score": 1.1222632673139192,
+          "interval": [
+            -180,
+            -120.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil appears near-round without a tear-drop or sharp apex\",\n    \"No clear/white fibrillar linear strands emanating from the pupil margin or posterior capsule region\",\n    \"No focal asymmetric retro-red glow; only specular glare and diffuse haze\",\n    \"Central obscuration is amorphous and sheet-like, consistent with lens opacity/optical haze rather than strand morphology\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Step 6 applied: round pupil without VL signs. Sensitivity maintained but no strands or PCR indicators; obscuration attributable to lens/optical haze.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-048_vitreous_loss.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-048_vitreous_loss.mp4",
+          "window_start": 28,
+          "window_end": 29,
+          "key_frame": 28,
+          "score": 1.117743130872913,
+          "interval": [
+            0,
+            60.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"Iris-prolapse-wound-directed\",\n  \"reasons\": [\n    \"Pigmented brown tissue is visibly folded and protruding at the wound margin, consistent with iris prolapse\",\n    \"The peaking/protrusion is directed toward the incision rather than away from it\",\n    \"No clear/white fibrillar threads or 'pearls-on-a-string' pattern identifiable\",\n    \"No focal retro-red glow is visible in this cropped view\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": true,\n      \"prolapse_toward_wound\": true,\n      \"apex_tissue_color\": \"pigmented\",\n      \"apex_points_toward_wound\": true\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"partial_view\"]\n  },\n  \"notes\": \"Step 3 Iris Prolapse Attribution was decisive. Mechanical exclusion applied: pigmented, wound-directed protrusion explains the deformity; sensitivity bias maintained but no VL features seen.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-048_vitreous_loss.mp4",
+          "window_start": 1467,
+          "window_end": 1467,
+          "key_frame": 1467,
+          "score": 1.1024741310085087,
+          "interval": [
+            -120,
+            -60.0
+          ],
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Frame is extremely blurred with strong glare; the pupil and iris are not discernible\",\n    \"No fibrillar clear/white strands can be identified\",\n    \"No focal retro-red glow can be assessed due to obscuration\",\n    \"No wound-directed iris prolapse or instrument contact at an apex is visible\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"indeterminate\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"No decisive features visible due to severe blur and glare. Sensitivity-first approach applied—labeled Unsure rather than No.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-048_vitreous_loss.mp4",
+          "window_start": 641,
+          "window_end": 641,
+          "key_frame": 641,
+          "score": 1.1015088121106271,
+          "interval": [
+            60,
+            120.0
+          ],
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Frame is heavily blurred with glare, making pupil margin and contents indistinct\",\n    \"No identifiable fibrillar, clear/white strands consistent with vitreous are visible\",\n    \"No focal asymmetric retro-red glow; only specular light reflections seen\",\n    \"Pupil appears mildly elliptical with a possible inferior notch, but apex characteristics (color/strand) cannot be determined\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"ellipse\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"indeterminate\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Evidence for VL (Step 2) not demonstrable due to poor image quality. Spontaneous peaking (Step 5) cannot be confirmed; therefore sensitivity-first classification set to Unsure.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-049_vitreous_loss.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-050_vitreous_loss.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-050_vitreous_loss.mp4",
+          "window_start": 832,
+          "window_end": 842,
+          "key_frame": 836,
+          "score": 1.1481948267571989,
+          "interval": [
+            -180,
+            -120.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil contour appears near-round without a sharp apex or tear-drop deformity\",\n    \"No fibrillar, clear/white thread-like material visible anywhere in the anterior chamber\",\n    \"No focal, asymmetric retro-red glow behind the iris; background reflex is muted/uniform\",\n    \"No iris prolapse toward a wound and no instrument contacting the iris apex\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": true,\n      \"character\": \"uniform-fundal\",\n      \"brunescent_lens_present\": true\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"none\"]\n  },\n  \"notes\": \"Decisive Step 6 — normal pupil without strands or PCR signs. Brunescent lens noted; no focal retro-red glow to suggest PCR.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-050_vitreous_loss.mp4",
+          "window_start": 853,
+          "window_end": 869,
+          "key_frame": 862,
+          "score": 1.1460220248056066,
+          "interval": [
+            -180,
+            -120.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil margin appears smooth without a sharp apex or tear-drop deformation\",\n    \"No clear/white fibrillar strands emanating from the pupil edge or posterior capsule\",\n    \"Scattered particulate/bubble-like debris is present but not aligned as a linear strand; morphology consistent with non-fibrillar material\",\n    \"Fundal glow appears uniform rather than a focal retro-red crescent\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": true,\n      \"character\": \"uniform-fundal\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"partial_view\", \"blur\"]\n  },\n  \"notes\": \"Step 6 applied: normal-appearing pupil with no strands and no PCR signs. Sensitivity-first maintained but mechanical exclusion not needed.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-050_vitreous_loss.mp4",
+          "window_start": 674,
+          "window_end": 821,
+          "key_frame": 771,
+          "score": 1.1380355265034603,
+          "interval": [
+            -180,
+            -120.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"High\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil appears near-round without a tear-drop or elliptical apex\",\n    \"No clear/white fibrillar linear strands visible within the pupil or emanating from the margin\",\n    \"Red reflex across the pupil is uniform, not a focal crescent behind the iris\",\n    \"No iris prolapse or wound-directed peaking seen\",\n    \"No instrument contacting the iris or explaining any deformation\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": true,\n      \"character\": \"uniform-fundal\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"none\"]\n  },\n  \"notes\": \"Decisive at Step 6: normal round pupil with uniform fundal reflex and no strands or PCR signs. Mechanical-exclusion not required.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-050_vitreous_loss.mp4",
+          "window_start": 536,
+          "window_end": 620,
+          "key_frame": 594,
+          "score": 1.1288685413445074,
+          "interval": [
+            -180,
+            -120.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"No fibrillar clear/white linear strands seen within the pupil or emanating from the margin\",\n    \"Red reflex appears diffuse and uniform across the pupil rather than focal or crescentic\",\n    \"Pupil contour is near-round without a sharp tear‑drop apex or traction away from a wound\",\n    \"Scattered small particles/bubbles present but they are amorphous and not strand-like\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": true,\n      \"character\": \"uniform-fundal\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"glare\", \"blur\"]\n  },\n  \"notes\": \"Step 6 applied: normal/near-round pupil with no strands and no retro-red glow. Sensitivity-first considered, but absence of positive VL signs led to mechanical exclusion.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-050_vitreous_loss.mp4",
+          "window_start": 438,
+          "window_end": 458,
+          "key_frame": 447,
+          "score": 1.1204612461529375,
+          "interval": [
+            -180,
+            -120.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"High\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Pupil appears near-round without a tear-drop or elliptical apex\",\n    \"No clear/white fibrillar strands visible anywhere in the pupil or anterior chamber\",\n    \"Red reflex is uniform and diffuse across the pupil, consistent with normal fundal glow rather than focal retro-red glow\",\n    \"No instrument tip contacting the iris and no iris prolapse toward a wound\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": true,\n      \"character\": \"uniform-fundal\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"none\"]\n  },\n  \"notes\": \"Step 6 applied: normal round pupil with uniform fundal red reflex and no strands or PCR signs. Mechanical-exclusion not needed.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-051_vitreous_loss.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-051_vitreous_loss.mp4",
+          "window_start": 377,
+          "window_end": 380,
+          "key_frame": 379,
+          "score": 1.1137309000773281,
+          "interval": [
+            -120,
+            -60.0
+          ],
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"Extreme close-up with instrument dominating the field; pupil margin and iris apex are not visualized\",\n    \"No discernible fibrillar clear/white strands identifiable as vitreous\",\n    \"Retro-red glow cannot be assessed due to glare/blur and partial view\",\n    \"Iris prolapse vs. instrument-induced peaking cannot be evaluated\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"ellipse\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"indeterminate\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"partial_view\", \"blur\", \"glare\"]\n  },\n  \"notes\": \"Unable to apply Steps 2–5 due to inadequate visualization; sensitivity-first approach yields Unsure rather than No.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-051_vitreous_loss.mp4",
+          "window_start": 444,
+          "window_end": 445,
+          "key_frame": 445,
+          "score": 1.108133093000974,
+          "interval": [
+            -120,
+            -60.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \">40% of the pupil is obscured by bulk lens matter with amorphous sheet morphology (dense brunescent material), not fibrillar strands\",\n    \"No clear/white linear threads or 'pearls on a string' visible anywhere\",\n    \"Red reflex is absent and appearance is consistent with a brunescent lens, not focal retro-red glow\",\n    \"Pupil appears elliptical without a sharp apex; no wound-directed peaking and no instrument contact at an apex\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"ellipse\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": true\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"partial_view\"]\n  },\n  \"notes\": \"Decisive at Step 1 Quality Gate Exception: obscuration is attributable to dense lens material with no fibrillar texture; sensitivity maintained but mechanical-exclusion applied.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-051_vitreous_loss.mp4",
+          "window_start": 806,
+          "window_end": 818,
+          "key_frame": 813,
+          "score": 1.1054239790109852,
+          "interval": [
+            -120,
+            -60.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"No fibrillar clear/white strands visible within or emanating from the pupil margin\",\n    \"No focal, asymmetric retro-red glow behind the iris plane\",\n    \"Pupil appears near-round without a sharp apex or traction-directed peaking\",\n    \"No instrument tip contacting the iris and no iris prolapse toward a wound\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": false\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\"]\n  },\n  \"notes\": \"Decision at Step 6 (normal pupil, no VL signs). Sensitivity-first approach applied; no strands or PCR features detected, so mechanical exclusion not needed.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-051_vitreous_loss.mp4",
+          "window_start": 884,
+          "window_end": 884,
+          "key_frame": 884,
+          "score": 1.100632445378336,
+          "interval": [
+            -120,
+            -60.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"No fibrillar clear/white strands are visible; the linear features appear as broad wrinkles/optical reflections rather than thread-like material\",\n    \"No focal, asymmetric retro-red glow behind the iris; red reflex is muted/absent consistent with a dense/brunescent lens\",\n    \"Pupil contour is near-round without a sharp apex or tear-drop deformation\",\n    \"Instrument tip/light is present at the lower-left but not contacting or deforming the iris margin\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": true\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Step 6 applied: near-round pupil with no strands and no PCR signs. Sensitivity-first review did not identify any fibrillar material; mechanical exclusion not required.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-051_vitreous_loss.mp4",
+          "window_start": 85,
+          "window_end": 85,
+          "key_frame": 85,
+          "score": 1.1004463425583828,
+          "interval": [
+            -60,
+            0.0
+          ],
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"spatial_anchor\": \"None\",\n  \"mechanical_attribution\": \"None\",\n  \"reasons\": [\n    \"No clear/white fibrillar linear strands visible anywhere in the anterior chamber\",\n    \"No focal, asymmetric retro-red glow behind the iris; red reflex is muted by a dense brunescent lens\",\n    \"Pupil contour appears near-round without a tear-drop apex or spontaneous peaking away from the wound\",\n    \"Instrument tip is inside the AC contacting lens material, not the iris margin — consistent with instrument artifact rather than VL\"\n  ],\n  \"observations\": {\n    \"pupil_shape\": \"round\",\n    \"pupil_apex_sharp\": false,\n    \"instrument_iris_contact\": false,\n    \"vitreous_strands_visible\": false,\n    \"iris_prolapse\": {\n      \"prolapse_visible\": false,\n      \"prolapse_toward_wound\": false,\n      \"apex_tissue_color\": \"indeterminate\",\n      \"apex_points_toward_wound\": false\n    },\n    \"red_reflex\": {\n      \"present\": false,\n      \"character\": \"absent\",\n      \"brunescent_lens_present\": true\n    },\n    \"pcr_signs\": {\n      \"pc_rent_visible\": false,\n      \"retro_red_glow\": false\n    },\n    \"frame_quality_issues\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Step 6 applied: near-round pupil with no strands or PCR signs. Mechanical-exclusion anchor used: instrument present but not touching iris apex, so no VL attribution.\"\n}"
+        }
+      ]
+    }
+  }
+}

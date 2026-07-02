@@ -1,0 +1,106 @@
+project-name: catacompdetect
+home_dir: <path>/CataCompDetect
+
+complications:
+  - iris-prolapse
+  - posterior-capsule-rupture
+  - vitreous-loss
+
+data:
+  raw_data_dir: <path>/data/complication-data
+  csv_file_path: data/complication_data_val.csv
+  cropped_data_dir: experiment-data/cropped/
+  temp_folder_mask_extraction: experiment-data/temp_mask_extraction/
+  temp_folder_risk_scoring: experiment-data/temp_risk_scoring/
+  temp_folder_final_stage: experiment-data/temp_final_stage/
+  mask_output_dir: experiment-data/masks/
+  mask_output_dir_pred: experiment-data/masks_pred/
+  risk_scoring_output_dir: experiment-data/risk-scoring/
+  vis_output_dir: experiment-data/vis/
+  result_dir: experiment-data/results/
+
+
+tracking:
+  IRIS_OBJ_ID: 1
+  PUPIL_OBJ_ID: 2
+
+pcr:
+  crop:
+    start_col: cortical_wash_start
+    end_col: cortical_wash_stop
+    video_suffix: _pcr.mp4
+    fps: 5
+  track: ["pupil", "iris"]
+  risk_scoring:
+    method: adaptive_sliding_window_threshold
+    window_size: 10
+    threshold: 0.55
+    max_occurrences: 5
+  vlm:
+    model: gpt-5-chat_2025-08-07 #gpt-5_2025-08-07 # gpt-5-mini_2025-08-07, gpt-5_2025-08-07
+    max_occurrences: 5
+    prompt_file: data/pcr/few_shot_prompt.yaml
+    frames_to_pass: single  # choices: single, all, uniform-k
+    bbox_margin: 0.5  # grow iris crop bbox by this fraction (0.5 = +50% W/H, 1.0 = +100%)
+    frame_selection: risk_score  # risk_score (default) | random (ablation: sample frames instead of risk windows)
+    num_random_frames: 5  # frames sampled per video when frame_selection: random
+    random_seed: 0  # seed for reproducible random frame sampling
+
+vitreous-loss:
+  crop:
+    start_col: cortical_wash_start
+    end_col: iol_insertion_start
+    video_suffix: _vitreous_loss.mp4
+    fps: 5
+  track: ["pupil"]
+  risk_scoring:
+    method: sliding_window
+    num_intervals: 6
+    window_size: 10
+    threshold: 1.1
+    max_occurrences: 5
+  vlm:
+    model: gpt-5-chat_2025-08-07 # gpt-5-mini_2025-08-07, gpt-5_2025-08-07
+    max_occurrences: 5
+    prompt_file: data/vitreous/few_shot_prompt.yaml
+    frames_to_pass: single  # choices: single, all, uniform-k
+    frame_selection: risk_score  # risk_score (default) | random (ablation: sample frames instead of risk windows)
+    num_random_frames: 5  # frames sampled per video when frame_selection: random
+    random_seed: 0  # seed for reproducible random frame sampling
+
+iris-prolapse:
+  crop:
+    video_suffix: _iris_prolapse.mp4
+    fps: 1
+  track: ["iris"]
+  sam2_checkpoint: checkpoints/sam2.1_hiera_large.pt
+  sam2_config: configs/sam2.1/sam2.1_hiera_l.yaml
+  risk_scoring:
+    ring_width: 120
+    frame_interval: 1
+    ring_overlap_threshold: 90
+    min_area_threshold: 250
+    max_area_threshold: 15000
+    max_frames_per_video: 5
+    window_size: 10
+    min_consecutive_frames: 1
+    event_merge_gap: 30
+    min_temporal_gap: 50
+    max_occurrences: 5
+  vlm:
+    model: gpt-5-chat_2025-08-07 #gpt-5_2025-08-07 # gpt-5-mini_2025-08-07, gpt-5_2025-08-07
+    max_occurrences: 5
+    prompt_file: data/iris_prolapse/few_shot_prompt.yaml
+    frames_to_pass: single  # choices: single, all, uniform-k
+    bbox_margin: 1.0  # grow iris crop bbox by this fraction (0.5 = +50% W/H, 1.0 = +100%)
+    frame_selection: risk_score  # risk_score (default) | random (ablation: sample frames instead of risk windows)
+    num_random_frames: 5  # frames sampled per video when frame_selection: random
+    random_seed: 0  # seed for reproducible random frame sampling
+
+tracking:
+  IRIS_OBJ_ID: 1
+  PUPIL_OBJ_ID: 2
+  unet:
+    iris_checkpoint: checkpoints/iris.pth
+    pupil_checkpoint: checkpoints/pupil.pth
+  overwrite_existing_masks: False

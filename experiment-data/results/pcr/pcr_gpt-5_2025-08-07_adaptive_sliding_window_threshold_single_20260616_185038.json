@@ -1,0 +1,616 @@
+{
+  "name": "PCR Detection",
+  "timestamp": "2026-06-16 18:06:17",
+  "risk_scoring": {
+    "method": "adaptive_sliding_window_threshold",
+    "window_size": 20,
+    "threshold": 0.5,
+    "max_occurrences": 5
+  },
+  "vlm": {
+    "model": "gpt-5_2025-08-07",
+    "frames_to_pass": "single",
+    "prompt": "Classify this frame for PCR."
+  },
+  "data": {
+    "total_videos": 51,
+    "split": "val"
+  },
+  "results": {
+    "catacomp-val-001_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-002_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-003_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-004_pcr.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-004_pcr.mp4",
+          "window_start": 2401,
+          "window_end": 2421,
+          "key_frame": 2408,
+          "score": 0.768729,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"reasons\": [\n    \"Posterior capsule is not clearly visualized, but there is no identifiable discontinuity or tear edge.\",\n    \"Smooth, semicircular edge consistent with an IOL optic rather than an irregular capsular defect.\",\n    \"No localized posterior glow or cavity indicative of a breach.\",\n    \"No posteriorly displaced lens fragments or evident deepening of the anterior chamber.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unassessable\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"glare\", \"partial_view\"]\n  },\n  \"notes\": \"The IOL optic dominates the view, making the capsule difficult to assess. In the absence of a visible breach or supporting secondary signs, classify as No.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-004_pcr.mp4",
+          "window_start": 2361,
+          "window_end": 2381,
+          "key_frame": 2369,
+          "score": 0.496887,
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"reasons\": [\n    \"Posterior capsule is not clearly visualized; the main visible curved edge appears to be the smooth IOL optic, not a torn capsule.\",\n    \"No distinct discontinuity of the capsule edge can be identified.\",\n    \"No supportive secondary signs such as sharp posterior glow/cavity, lens fragment drop, or chamber deepening.\",\n    \"Glare and a small bubble obscure the posterior plane, preventing confident confirmation of capsule integrity.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unclear\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"glare\", \"bubbles\"]\n  },\n  \"notes\": \"IOL optic edge is smooth and concentric. Posterior capsule cannot be assessed well in this frame; no definite breach is visible.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-004_pcr.mp4",
+          "window_start": 1159,
+          "window_end": 1179,
+          "key_frame": 1173,
+          "score": 0.394046,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Low\",\n  \"reasons\": [\n    \"Frame is severely out of focus with strong glare and haze, making the posterior capsule not visualizable.\",\n    \"No definite discontinuity or tear edge can be identified.\",\n    \"No clear posterior cavity or sharply defined red reflex abnormality is seen.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unassessable\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Non-diagnostic frame due to significant blur and reflections; capsule cannot be assessed. Defaulting to No per specificity-prioritized rule.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-005_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-006_pcr.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-006_pcr.mp4",
+          "window_start": 489,
+          "window_end": 509,
+          "key_frame": 497,
+          "score": 0.439597,
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"reasons\": [\n    \"Posterior capsule plane is difficult to delineate due to small pupil, glare and blur.\",\n    \"Wrinkled/draped tissue suggests capsular laxity or folds, but no distinct tear edge or missing segment is identifiable.\",\n    \"No sharply defined posterior glow or cavity through a discontinuity is seen.\",\n    \"No lens fragment noted posterior to the capsule plane; secondary signs are limited.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unclear\",\n    \"radial_tears_or_folds\": true,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"present\",\n    \"view_obstruction\": [\"glare\", \"blur\", \"partial_view\"]\n  },\n  \"notes\": \"Visualization is suboptimal. Capsular folds are present but do not show a definite breach; therefore classified as possible PCR with low confidence.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-006_pcr.mp4",
+          "window_start": 428,
+          "window_end": 448,
+          "key_frame": 444,
+          "score": 0.397352,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"reasons\": [\n    \"Posterior capsule plane is not clearly visualized, but there is no identifiable discontinuity or missing segment.\",\n    \"No sharp red reflex exposure or posterior cavity is seen behind the lens plane.\",\n    \"No radial tear edge, flap, or posteriorly displaced lens fragment is evident.\",\n    \"Instrument presence does not produce persistent deformation suggestive of a breach.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unclear\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"present\",\n    \"view_obstruction\": [\"blur\", \"partial_view\"]\n  },\n  \"notes\": \"Suboptimal focus and dim reflex make the capsule hard to assess, but no convincing tear or cavity is visible in this frame.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-007_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-008_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-009_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-010_pcr.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-010_pcr.mp4",
+          "window_start": 445,
+          "window_end": 465,
+          "key_frame": 461,
+          "score": 0.487835,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"reasons\": [\n    \"Posterior capsule appears as a continuous, smooth circular plane without a distinct break or missing segment.\",\n    \"Wrinkling/fold-like lines are present but the membrane remains intact without irregular torn edges.\",\n    \"No sharply localized posterior glow or cavity indicative of a capsular breach.\",\n    \"No lens material seen dropping posterior to the capsule plane.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"intact\",\n    \"radial_tears_or_folds\": true,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"glare\"]\n  },\n  \"notes\": \"Central glare and surface bubbles limit fine detail, but the visible capsule contour remains continuous; folds alone do not confirm rupture.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-010_pcr.mp4",
+          "window_start": 1152,
+          "window_end": 1172,
+          "key_frame": 1158,
+          "score": 0.471079,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"High\",\n  \"reasons\": [\n    \"Posterior capsule appears as a smooth, continuous, taut plane without a visible tear or missing segment\",\n    \"No sharply defined red reflex or posterior cavity exposed\",\n    \"No posterior displacement of lens material or fragment drop\",\n    \"Instrument presence does not create persistent deformation; contour remains stable\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"intact\",\n    \"radial_tears_or_folds\": true,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"present\",\n    \"view_obstruction\": [\"glare\"]\n  },\n  \"notes\": \"Good-quality view. Mild capsular wrinkling/folds are seen but the capsule remains continuous and stable, with no secondary signs of PCR.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-011_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-012_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-013_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-014_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-015_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-016_pcr.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-016_pcr.mp4",
+          "window_start": 1572,
+          "window_end": 1592,
+          "key_frame": 1583,
+          "score": 0.431601,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"reasons\": [\n    \"IOL optic edge is smooth and perfectly concentric, not an irregular capsular tear\",\n    \"No visible discontinuity of the posterior plane or exposed posterior cavity\",\n    \"No radial tear, flap-like edges, or dropped lens material\",\n    \"Red reflex appears uniform without a sharply defined posterior glow suggesting a breach\",\n    \"Anterior chamber depth and iris–lens diaphragm appear stable\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unclear\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"glare\"]\n  },\n  \"notes\": \"Capsule itself is not well visualized due to the IOL optic and reflections, but no secondary signs of PCR are present. Hence classified as No with medium confidence.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-017_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-018_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-019_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-020_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-021_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-022_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-023_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-024_pcr.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-024_pcr.mp4",
+          "window_start": 492,
+          "window_end": 512,
+          "key_frame": 500,
+          "score": 0.545021,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Low\",\n  \"reasons\": [\n    \"Posterior capsule is not visible; view dominated by dense lens material/blue-stained tissue\",\n    \"No identifiable discontinuity or flap-like capsule edge\",\n    \"No sharp posterior red reflex or exposed cavity\",\n    \"No evidence of lens fragment posterior to the capsule plane or chamber deepening\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unassessable\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"present\",\n    \"view_obstruction\": [\"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Non-diagnostic frame with anterior structures and reflections obscuring the posterior capsule; cannot assess for PCR, so classified as No to avoid false positives.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-024_pcr.mp4",
+          "window_start": 452,
+          "window_end": 472,
+          "key_frame": 470,
+          "score": 0.481974,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"reasons\": [\n    \"Posterior capsule is not visualized; the frame is non-diagnostic for capsular integrity.\",\n    \"No visible discontinuity, tear edge, or exposed posterior cavity.\",\n    \"No secondary signs such as lens fragment drop, abnormal localized red reflex, or deepened anterior chamber.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unassessable\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"partial_view\", \"glare\"]\n  },\n  \"notes\": \"External corneal/pupil view without visualization of the posterior capsule; therefore PCR cannot be assessed and no supportive secondary signs are present.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-025_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-026_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-027_pcr.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-027_pcr.mp4",
+          "window_start": 4861,
+          "window_end": 4881,
+          "key_frame": 4880,
+          "score": 0.801779,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"reasons\": [\n    \"Frame is non-diagnostic: no intraocular structures or posterior capsule visible.\",\n    \"Scene shows external surfaces with bubbles and glare, not the lens–capsule complex.\",\n    \"Without visualization of the capsule, rupture cannot be assessed or inferred.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unassessable\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"blur\", \"bubbles\", \"partial_view\", \"glare\"]\n  },\n  \"notes\": \"Non-intraocular image; posterior capsule not in view. Per rules, non-diagnostic frames are classified as No.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-027_pcr.mp4",
+          "window_start": 0,
+          "window_end": 20,
+          "key_frame": 2,
+          "score": 0.681867,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"reasons\": [\n    \"Posterior capsule is not visible in this frame, making it non-diagnostic for detecting a tear\",\n    \"No clear posterior cavity, red reflex abnormality, or lens fragment drop is seen\",\n    \"Observed features (air/visco bubbles and instrument) are anterior and do not indicate capsular breach\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unassessable\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"present\",\n    \"view_obstruction\": [\"bubbles\", \"partial_view\"]\n  },\n  \"notes\": \"Anterior segment view with bubbles and instrument; the posterior capsule plane is not visualized, so this frame is non-diagnostic for PCR. No secondary signs of rupture.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-027_pcr.mp4",
+          "window_start": 4781,
+          "window_end": 4801,
+          "key_frame": 4786,
+          "score": 0.66963,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"reasons\": [\n    \"Frame is non-diagnostic and does not show intraocular structures or the posterior capsule.\",\n    \"Only bubbles, glare, and external surfaces are visible; capsule continuity cannot be assessed.\",\n    \"No identifiable secondary signs of PCR (posterior cavity, red reflex abnormality, lens fragment drop).\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unassessable\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"present\",\n    \"view_obstruction\": [\"bubbles\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Non-intraocular view; posterior capsule not visible. Per rules, poor or non-diagnostic frames are classified as No.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-027_pcr.mp4",
+          "window_start": 4063,
+          "window_end": 4083,
+          "key_frame": 4077,
+          "score": 0.651666,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"reasons\": [\n    \"Posterior capsule not visible due to central obstruction; frame is non-diagnostic.\",\n    \"No identifiable discontinuity or posterior cavity can be assessed.\",\n    \"No secondary signs such as lens fragment drop or deepened chamber are evident.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unassessable\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"present\",\n    \"view_obstruction\": [\"partial_view\", \"glare\", \"blur\"]\n  },\n  \"notes\": \"Central region is obscured/censored, preventing visualization of the posterior capsule. Without visible discontinuity or supportive secondary signs, classify as No per non-diagnostic frame rule.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-027_pcr.mp4",
+          "window_start": 969,
+          "window_end": 989,
+          "key_frame": 978,
+          "score": 0.620783,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"reasons\": [\n    \"Posterior capsule not visualized; lens/OVD obscures the posterior plane\",\n    \"No evident discontinuity, radial tear, or flap-like capsular edge\",\n    \"No bright posterior cavity or red reflex exposure suggestive of a breach\",\n    \"No lens fragment posterior to the capsule plane and chamber depth appears stable\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unassessable\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"present\",\n    \"view_obstruction\": [\"glare\"]\n  },\n  \"notes\": \"Non-diagnostic for capsule assessment due to early stage with lens obscuring the posterior capsule. No secondary signs of PCR.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-028_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-029_pcr.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-029_pcr.mp4",
+          "window_start": 365,
+          "window_end": 385,
+          "key_frame": 381,
+          "score": 0.488976,
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"reasons\": [\n    \"Posterior capsule is not clearly visualized; overall view is hazy with glare.\",\n    \"Dark linear striae appear like capsular or cortical folds rather than a definite torn edge.\",\n    \"No sharply defined discontinuity of the posterior capsule contour is identifiable.\",\n    \"No bright posterior cavity/red reflex exposure or posteriorly displaced lens fragments are seen.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unclear\",\n    \"radial_tears_or_folds\": true,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Limited visualization with corneal haze and reflections; folds are present but no definite capsular breach is visible, hence possible PCR cannot be confirmed.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-030_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-031_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-032_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-033_pcr.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-033_pcr.mp4",
+          "window_start": 2148,
+          "window_end": 2168,
+          "key_frame": 2164,
+          "score": 0.608541,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"reasons\": [\n    \"No visible discontinuity or tear of the posterior capsule edge\",\n    \"No sharply defined posterior cavity or red reflex shining through\",\n    \"No posterior displacement of lens material or drop\",\n    \"Overall chamber depth and posterior plane appear stable\",\n    \"Visible smooth arc is consistent with IOL optic edge, not a capsular tear\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unclear\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Capsule visibility is limited by glare and IOL optic; no supporting secondary signs of PCR are present. Based on the visible features, PCR is not evident.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-033_pcr.mp4",
+          "window_start": 338,
+          "window_end": 358,
+          "key_frame": 350,
+          "score": 0.48195,
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"reasons\": [\n    \"Posterior capsule is not clearly visualized; plane appears draped with faint folds but without a definite break.\",\n    \"Diffuse reflections without a sharply defined posterior glow or cavity.\",\n    \"Smooth, curved edge likely from an IOL/optic interface rather than an irregular tear.\",\n    \"No visible lens fragment drop or obvious deepening of the anterior chamber.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unclear\",\n    \"radial_tears_or_folds\": true,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"present\",\n    \"view_obstruction\": [\"glare\", \"blur\"]\n  },\n  \"notes\": \"Hazy corneal view and specular glare limit assessment. Folds/wrinkling are present but no discrete capsular edge discontinuity is identifiable, so PCR cannot be confirmed.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-033_pcr.mp4",
+          "window_start": 298,
+          "window_end": 318,
+          "key_frame": 316,
+          "score": 0.423462,
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"reasons\": [\n    \"Posterior capsule plane is poorly defined; much of the view is hazy and lacks a clear continuous contour\",\n    \"Wrinkling/draping lines are present but no discrete tear edge or missing segment is clearly visible\",\n    \"No definite red reflex window, lens fragment drop, or obvious chamber deepening is demonstrable in this single frame\",\n    \"Obscuration from glare/blur limits assessment of capsule integrity\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unclear\",\n    \"radial_tears_or_folds\": true,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"glare\", \"blur\"]\n  },\n  \"notes\": \"Corneal haze/edema and reflections reduce capsule visibility. The central dark area could suggest loss of support, but without a well-defined capsular edge break, PCR cannot be confirmed from this frame.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-034_pcr.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-034_pcr.mp4",
+          "window_start": 3225,
+          "window_end": 3245,
+          "key_frame": 3241,
+          "score": 0.699148,
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"reasons\": [\n    \"Posterior capsule plane is not clearly visualized; glare and IOL reflections obscure the contour\",\n    \"Smooth, circular edge consistent with IOL optic rather than an irregular capsular tear\",\n    \"No sharply defined posterior cavity or red reflex exposure to confirm a breach\",\n    \"No definite lens fragment posterior to the capsule plane or clear chamber deepening\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unclear\",\n    \"radial_tears_or_folds\": true,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"present\",\n    \"view_obstruction\": [\"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Capsule assessment is limited by reflections and IOL edge; folds/wrinkling are seen but without a visible discontinuity. Classified as possible PCR with low confidence.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-034_pcr.mp4",
+          "window_start": 3523,
+          "window_end": 3543,
+          "key_frame": 3541,
+          "score": 0.669534,
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"reasons\": [\n    \"Posterior capsule plane behind the IOL is faint and shows wrinkling/striae without a clearly visible tear edge.\",\n    \"No definite discontinuity or missing segment of the capsule can be identified.\",\n    \"IOL optic edge is smooth and concentric, not a ragged capsular tear.\",\n    \"No posterior cavity, fragment drop, or abnormal sharply defined red reflex is evident, but visibility is limited by glare/reflections.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unclear\",\n    \"radial_tears_or_folds\": true,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"glare\"]\n  },\n  \"notes\": \"Wrinkled but seemingly continuous posterior capsule behind a centered IOL; glare and reflections reduce confidence. Folds alone are not sufficient to confirm PCR.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-034_pcr.mp4",
+          "window_start": 2382,
+          "window_end": 2402,
+          "key_frame": 2394,
+          "score": 0.536709,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"reasons\": [\n    \"Posterior capsule is not visualized; frame is non-diagnostic for capsular assessment.\",\n    \"No evident red reflex abnormality or posterior cavity suggesting capsular loss.\",\n    \"No lens fragment posterior to the capsule plane and no signs of chamber deepening.\",\n    \"Visible circular intraocular surface appears smooth and regular, not an irregular tear edge.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unassessable\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"partial_view\", \"glare\"]\n  },\n  \"notes\": \"Anterior segment view without intraoperative visualization of the posterior capsule; per rules, non-diagnostic frames are classified as No to avoid false positives.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-034_pcr.mp4",
+          "window_start": 4427,
+          "window_end": 4447,
+          "key_frame": 4444,
+          "score": 0.532214,
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"reasons\": [\n    \"Posterior capsule is not directly visualized; no definite discontinuity or flap is identifiable.\",\n    \"A smooth circular edge consistent with an IOL optic is present and should not be mistaken for a capsular tear.\",\n    \"Inferior pupillary peaking suggests possible vitreous traction, which raises suspicion for prior capsular compromise but is a secondary sign without a visible breach.\",\n    \"No posteriorly displaced lens fragments or sharply exposed posterior cavity are seen.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unclear\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"glare\", \"partial_view\"]\n  },\n  \"notes\": \"IOL edge visible; capsule plane cannot be assessed. Pupillary peaking is concerning but without a definite capsular discontinuity this remains a low-confidence possible PCR.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-034_pcr.mp4",
+          "window_start": 5207,
+          "window_end": 5227,
+          "key_frame": 5211,
+          "score": 0.530137,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Low\",\n  \"reasons\": [\n    \"Posterior capsule not visible; capsule edge and plane cannot be identified\",\n    \"View dominated by iris and instrument with strong glare, making assessment non-diagnostic\",\n    \"No detectable discontinuity, cavity, or lens fragment posterior to the capsule plane\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unassessable\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"present\",\n    \"view_obstruction\": [\"glare\", \"blur\", \"partial_view\"]\n  },\n  \"notes\": \"Frame is non-diagnostic for posterior capsule; small pupil and glare obscure the posterior plane. Per specificity-prioritized rules, classify as No.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-035_pcr.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-035_pcr.mp4",
+          "window_start": 1253,
+          "window_end": 1273,
+          "key_frame": 1267,
+          "score": 0.684861,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"reasons\": [\n    \"Posterior capsule not visualized; frame is largely extraocular with limited intraocular view through a small pupil.\",\n    \"No clear discontinuity of the posterior capsule edge is identifiable.\",\n    \"No secondary signs such as sharp posterior cavity/glow, dropped lens fragments, or deepened anterior chamber.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unassessable\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"present\",\n    \"view_obstruction\": [\"partial_view\", \"glare\"]\n  },\n  \"notes\": \"Non-diagnostic frame with limited visualization of the capsular plane; per rules, classify as No due to insufficient evidence of PCR.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-035_pcr.mp4",
+          "window_start": 1201,
+          "window_end": 1221,
+          "key_frame": 1215,
+          "score": 0.664745,
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"reasons\": [\n    \"Posterior capsule appears wrinkled/draped with multiple folds, making the true contour difficult to confirm.\",\n    \"No clear discontinuity or missing segment of the capsule edge is identifiable.\",\n    \"No sharp posterior cavity or localized red reflex exposure to corroborate a rupture.\",\n    \"No lens fragment drop or obvious deepening of the anterior chamber.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unclear\",\n    \"radial_tears_or_folds\": true,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"present\",\n    \"view_obstruction\": [\"glare\"]\n  },\n  \"notes\": \"Capsular wrinkling is visible but without a definitive tear or breach; classification kept conservative as Unsure.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-035_pcr.mp4",
+          "window_start": 746,
+          "window_end": 766,
+          "key_frame": 753,
+          "score": 0.599121,
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"reasons\": [\n    \"Posterior capsule plane is not clearly visualized; overlying lens material and glare obscure the contour.\",\n    \"Observed lines appear as smooth folds/draping rather than a sharply edged discontinuity.\",\n    \"No definite gap exposing a bright posterior cavity or red reflex through a tear.\",\n    \"No posteriorly displaced lens fragments or obvious chamber deepening are seen.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unclear\",\n    \"radial_tears_or_folds\": true,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"present\",\n    \"view_obstruction\": [\"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Folds/wrinkling suggest reduced tension but there is no definitive breach visible. Visibility limited by glare and instrument presence.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-035_pcr.mp4",
+          "window_start": 702,
+          "window_end": 722,
+          "key_frame": 714,
+          "score": 0.579068,
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"reasons\": [\n    \"Posterior capsule is not clearly visualized; lens material and reflections obscure the capsule plane.\",\n    \"Observed folds/striae appear smooth and lamellar rather than a sharp discontinuity or tear edge.\",\n    \"No definite posterior cavity or sharply demarcated red reflex through a capsular defect is seen.\",\n    \"No lens fragment is seen posterior to the expected capsule plane.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unclear\",\n    \"radial_tears_or_folds\": true,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"present\",\n    \"view_obstruction\": [\"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Capsule visibility is limited by overlying lens material and glare; folds/draping are present but without a definite breach. Possible PCR cannot be confirmed or excluded from this frame.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-035_pcr.mp4",
+          "window_start": 1161,
+          "window_end": 1181,
+          "key_frame": 1180,
+          "score": 0.567533,
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"reasons\": [\n    \"Posterior plane shows smooth radial folds/draping rather than a clearly torn edge\",\n    \"Capsule edge continuity is not well delineated across the field, making rupture assessment ambiguous\",\n    \"No sharply defined posterior cavity or localized red reflex through a defect is visible\",\n    \"No dropped lens fragments or clear chamber deepening seen\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unclear\",\n    \"radial_tears_or_folds\": true,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"present\",\n    \"view_obstruction\": [\"glare\"]\n  },\n  \"notes\": \"Prominent capsular wrinkling likely from instrument interaction; absence of a definite tear or missing segment keeps PCR uncertain.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-036_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-037_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-038_pcr.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-038_pcr.mp4",
+          "window_start": 0,
+          "window_end": 20,
+          "key_frame": 18,
+          "score": 0.624409,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"High\",\n  \"reasons\": [\n    \"Posterior capsule appears as a smooth, continuous plane without a visible break or missing segment\",\n    \"Observed lines are gentle capsular folds/striae, not irregular tear edges\",\n    \"Red reflex is uniform without a sharply defined posterior cavity or glow\",\n    \"No lens material seen posterior to the capsule plane and chamber depth appears stable\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"intact\",\n    \"radial_tears_or_folds\": true,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"present\",\n    \"view_obstruction\": []\n  },\n  \"notes\": \"Mild capsular folds likely due to instrument/fluid dynamics; no discontinuity or breach visible.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-039_pcr.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-039_pcr.mp4",
+          "window_start": 1609,
+          "window_end": 1629,
+          "key_frame": 1619,
+          "score": 0.608859,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"reasons\": [\n    \"Frame is blurry with glare; posterior capsule is not clearly visualized\",\n    \"No visible discontinuity or irregular tear edge\",\n    \"Smooth, circular edge likely represents an IOL optic rather than a capsular defect\",\n    \"No posterior cavity or sharp red reflex suggesting a breach\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unassessable\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"blur\", \"glare\"]\n  },\n  \"notes\": \"Non-diagnostic image quality; while the capsule cannot be assessed, there are no secondary signs of PCR. The smooth edge appears consistent with an IOL.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-039_pcr.mp4",
+          "window_start": 3157,
+          "window_end": 3177,
+          "key_frame": 3172,
+          "score": 0.588598,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"reasons\": [\n    \"Frame shows a smooth, circular IOL optic; sharp, regular IOL edge should not be mistaken for a capsular tear.\",\n    \"No visible discontinuity or missing segment of the posterior capsule plane is identifiable.\",\n    \"No bright posterior cavity or sharply defined red reflex through a defect.\",\n    \"No lens fragment posterior to the capsule and no evident deepened chamber.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unclear\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"glare\"]\n  },\n  \"notes\": \"Capsule is not well visualized due to the IOL occupying the view and glare, but there are no secondary signs of PCR or any definite discontinuity.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-039_pcr.mp4",
+          "window_start": 1043,
+          "window_end": 1063,
+          "key_frame": 1046,
+          "score": 0.586059,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"reasons\": [\n    \"Frame is out of focus with strong glare, making posterior capsule details non-diagnostic.\",\n    \"A smooth, circular IOL optic edge is visible, not an irregular capsular tear.\",\n    \"No clear discontinuity of the posterior plane is identifiable.\",\n    \"No secondary signs such as lens fragment drop, deepened chamber, or sharply localized posterior glow.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unassessable\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"glare\", \"blur\"]\n  },\n  \"notes\": \"Non-diagnostic frame dominated by a centered IOL optic; poor focus and reflections prevent visualization of the posterior capsule.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-039_pcr.mp4",
+          "window_start": 1649,
+          "window_end": 1669,
+          "key_frame": 1655,
+          "score": 0.550035,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Low\",\n  \"reasons\": [\n    \"Frame is out of focus with glare, making the posterior capsule plane non-diagnostic.\",\n    \"Posterior capsule contour is not visualized; no definite discontinuity or tear edge can be identified.\",\n    \"No clear posterior cavity, lens fragment drop, or sharply defined red reflex abnormality is seen.\",\n    \"Central smooth circular edge likely represents IOL optic, not an irregular capsular defect.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unassessable\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"blur\", \"glare\"]\n  },\n  \"notes\": \"Poor-quality, defocused view with reflections; posterior capsule cannot be assessed. Classified as No due to non-diagnostic frame and lack of supportive rupture signs.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-039_pcr.mp4",
+          "window_start": 999,
+          "window_end": 1019,
+          "key_frame": 1007,
+          "score": 0.520743,
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"reasons\": [\n    \"Posterior capsule is poorly visualized due to blur and glare with the IOL optic occupying the view.\",\n    \"No definite discontinuity or irregular tear edge of the posterior capsule can be identified.\",\n    \"Visible arcs are smooth and concentric, consistent with IOL edge rather than a capsular tear.\",\n    \"No supportive secondary signs such as lens fragment drop, deepened chamber, or sharply localized red reflex.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unclear\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Non-diagnostic frame with IOL reflections; capsule not clearly seen. Prefer Unsure rather than No due to limited visibility.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-040_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-041_pcr.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-041_pcr.mp4",
+          "window_start": 963,
+          "window_end": 983,
+          "key_frame": 980,
+          "score": 0.396181,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"reasons\": [\n    \"Posterior capsule is not visible in this frame, making continuity assessment impossible.\",\n    \"No secondary signs of PCR are present (no posterior cavity/glow, no lens fragment drop, no chamber deepening).\",\n    \"Image shows iris/pupil with reflections but no identifiable capsular plane or tear.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unassessable\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"partial_view\", \"glare\"]\n  },\n  \"notes\": \"Non-diagnostic for PCR; the capsular plane is not visualized in this frame.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-041_pcr.mp4",
+          "window_start": 1003,
+          "window_end": 1023,
+          "key_frame": 1018,
+          "score": 0.344661,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Low\",\n  \"reasons\": [\n    \"Posterior capsule and lens plane are not visualized; the view is dominated by a dark pupil with corneal reflections\",\n    \"No identifiable capsular edge or discontinuity can be assessed in this frame\",\n    \"No visible posterior cavity, lens fragment drop, or chamber deepening\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unassessable\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"partial_view\", \"glare\"]\n  },\n  \"notes\": \"Non-diagnostic frame with limited intraocular detail; capsule not visible. Classified as No per poor visualization.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-042_pcr.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-042_pcr.mp4",
+          "window_start": 3339,
+          "window_end": 3359,
+          "key_frame": 3353,
+          "score": 0.607232,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"reasons\": [\n    \"Posterior capsule not directly visible due to IOL/reflections, but no distinct discontinuity or irregular tear edge is identifiable.\",\n    \"No sharply localized posterior glow or exposed cavity behind the lens plane.\",\n    \"No signs of lens fragment drop or obvious deepening of the anterior chamber.\",\n    \"Overall posterior plane appears stable without flap-like capsular margins.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unassessable\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"glare\", \"partial_view\"]\n  },\n  \"notes\": \"IOL optic and glare obscure the capsule, but absence of secondary signs of PCR favors No.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-042_pcr.mp4",
+          "window_start": 420,
+          "window_end": 440,
+          "key_frame": 433,
+          "score": 0.506334,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"reasons\": [\n    \"Posterior capsule appears as a continuous, smooth plane without a visible break or missing segment.\",\n    \"Observed lines are capsular folds/wrinkling rather than sharp, irregular tear edges.\",\n    \"No sharply defined posterior cavity or abnormal red reflex indicating exposure behind the capsule.\",\n    \"No posterior displacement of lens material or fragment drop.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"intact\",\n    \"radial_tears_or_folds\": true,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Visualization mildly limited by glare and small pupil, but the posterior capsule plane looks intact with folds only—no definitive tear or breach seen.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-042_pcr.mp4",
+          "window_start": 2301,
+          "window_end": 2321,
+          "key_frame": 2320,
+          "score": 0.48283,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Low\",\n  \"reasons\": [\n    \"Posterior capsule is not visualized; frame is non-diagnostic for capsular assessment.\",\n    \"No identifiable capsular edge or plane to evaluate continuity.\",\n    \"No secondary signs such as posterior glow through a defect, lens fragment drop, or chamber deepening are discernible.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unassessable\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"partial_view\", \"blur\", \"glare\"]\n  },\n  \"notes\": \"Limited view of the anterior segment with reflections and poor focus; no clear visualization of the posterior capsule, so classified as No per non-diagnostic frame rule.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-042_pcr.mp4",
+          "window_start": 1563,
+          "window_end": 1583,
+          "key_frame": 1579,
+          "score": 0.445312,
+          "response": "{\n  \"label\": \"Yes\",\n  \"confidence\": \"High\",\n  \"reasons\": [\n    \"No smooth, taut posterior capsule plane is visible; the capsule appears absent\",\n    \"A large, open posterior cavity with bright red reflex is directly exposed\",\n    \"Anterior chamber/iris–lens diaphragm appears posteriorly shifted, indicating loss of capsular support\",\n    \"A bluish lens fragment is seen posterior to the expected capsule plane, consistent with drop\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"absent\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": true,\n    \"chamber_depth_change\": true,\n    \"red_reflex_abnormality\": true,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": []\n  },\n  \"notes\": \"Clear view of exposed posterior cavity with fragment posteriorly; findings strongly indicate established PCR.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-042_pcr.mp4",
+          "window_start": 1664,
+          "window_end": 1684,
+          "key_frame": 1675,
+          "score": 0.434463,
+          "response": "{\n  \"label\": \"Yes\",\n  \"confidence\": \"High\",\n  \"reasons\": [\n    \"No taut posterior capsule plane is visible; instead a deep posterior cavity with bright reflex is seen through the pupil.\",\n    \"A large lens fragment appears displaced posteriorly beyond the expected capsule plane, consistent with drop.\",\n    \"Overall configuration suggests loss of capsular support rather than an intact continuous membrane.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"absent\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": true,\n    \"chamber_depth_change\": true,\n    \"red_reflex_abnormality\": true,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"glare\"]\n  },\n  \"notes\": \"Strong posterior glow and a posteriorly displaced lens fragment indicate capsular breach; no continuous capsule contour is identifiable.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-043_pcr.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-043_pcr.mp4",
+          "window_start": 2029,
+          "window_end": 2049,
+          "key_frame": 2030,
+          "score": 0.728054,
+          "response": "{\n  \"label\": \"Yes\",\n  \"confidence\": \"High\",\n  \"reasons\": [\n    \"Central area shows a clear absence of the posterior capsule with a sharply bordered opening into a dark posterior cavity.\",\n    \"Irregular edge consistent with a capsular tear rather than a smooth continuous capsular contour.\",\n    \"Posterior glow/cavity visible through the defect, which is incompatible with an intact capsule.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"absent\",\n    \"radial_tears_or_folds\": true,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": true,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"bubbles\"]\n  },\n  \"notes\": \"Bubbles present but do not obscure the clear central defect. The posterior capsule is visibly breached with exposure of the posterior cavity, supporting definite PCR.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-043_pcr.mp4",
+          "window_start": 2190,
+          "window_end": 2210,
+          "key_frame": 2207,
+          "score": 0.595385,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"reasons\": [\n    \"IOL optic and haptics with smooth, concentric edges are visible and can mimic tear margins but are not a capsular defect.\",\n    \"No sharply defined posterior cavity or abnormal red reflex is seen behind the optic.\",\n    \"No lens fragments are seen displaced posteriorly and the chamber depth appears stable.\",\n    \"Posterior capsule itself is largely obscured by the IOL, making direct assessment limited, but there are no secondary signs suggesting rupture.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unassessable\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"present\",\n    \"view_obstruction\": [\"glare\", \"partial_view\"]\n  },\n  \"notes\": \"The IOL dominates the view, preventing direct visualization of the capsule. In the absence of discontinuity or supportive secondary signs, classify as No with moderate confidence.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-043_pcr.mp4",
+          "window_start": 1989,
+          "window_end": 2009,
+          "key_frame": 1993,
+          "score": 0.4523,
+          "response": "{\n  \"label\": \"Yes\",\n  \"confidence\": \"High\",\n  \"reasons\": [\n    \"No smooth, continuous posterior capsule plane is identifiable; the expected circular contour is missing.\",\n    \"A dark lens fragment is visible posterior to the expected capsule plane.\",\n    \"Bright posterior glow/cavity is seen behind the lens material, consistent with exposed posterior segment.\",\n    \"Findings are structural and not due to transient instrument or fluid artifacts.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"absent\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": true,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": true,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"bubbles\"]\n  },\n  \"notes\": \"Central view shows a dark nuclear fragment within a bright posterior cavity; capsule edge is not visible, supporting established PCR.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-043_pcr.mp4",
+          "window_start": 2085,
+          "window_end": 2105,
+          "key_frame": 2094,
+          "score": 0.439112,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Low\",\n  \"reasons\": [\n    \"Posterior capsule is not visualized; the view is primarily of the iris and pupil with corneal reflections.\",\n    \"No identifiable capsule edge or posterior plane to assess for discontinuity.\",\n    \"No secondary signs such as lens fragment drop, sharp red reflex cavity, or chamber depth change are evident.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unassessable\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"partial_view\"]\n  },\n  \"notes\": \"Non-diagnostic frame for PCR: small pupil and anterior structures dominate; the posterior capsule cannot be assessed.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-044_pcr.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-044_pcr.mp4",
+          "window_start": 282,
+          "window_end": 302,
+          "key_frame": 297,
+          "score": 0.499501,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"reasons\": [\n    \"Frame is hazy and out of focus with significant glare, making the posterior capsule non-diagnostic.\",\n    \"No clear discontinuity or sharp tear edge of the posterior capsule is visible.\",\n    \"No posterior cavity, lens fragment drop, or abnormal localized red reflex is evident.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unassessable\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"glare\", \"blur\", \"partial_view\"]\n  },\n  \"notes\": \"Poor-quality, overexposed view with central striae likely from residual cortex or capsular folds; cannot reliably assess capsule integrity. Following rule for non-diagnostic frames, classified as No to avoid false positives.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-045_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-046_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-047_pcr.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-047_pcr.mp4",
+          "window_start": 9620,
+          "window_end": 9640,
+          "key_frame": 9634,
+          "score": 0.848422,
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"reasons\": [\n    \"Posterior capsule plane is not visualized; view limited by small pupil and surface glare/bubbles.\",\n    \"Central smooth circular edge appears consistent with an IOL optic, not an irregular capsular tear.\",\n    \"No sharply defined posterior cavity or red reflex exposure is seen.\",\n    \"No displaced lens fragments or chamber deepening are evident.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unassessable\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"bubbles\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Capsule visibility is poor and largely obscured; smooth circular structure likely IOL edge. Without a clear breach or secondary signs, classification remains uncertain.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-047_pcr.mp4",
+          "window_start": 10769,
+          "window_end": 10789,
+          "key_frame": 10770,
+          "score": 0.846657,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Low\",\n  \"reasons\": [\n    \"Posterior capsule is not visualized; the frame is non-diagnostic for capsule integrity.\",\n    \"Large anterior chamber/corneal bubbles and glare obscure the posterior plane.\",\n    \"No visible discontinuity, posterior cavity, lens fragment drop, or red reflex abnormality can be confirmed.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unassessable\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"bubbles\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Multiple coalescent bubbles on the corneal/anterior chamber surface severely obscure visualization of the lens–posterior capsule complex; no diagnostic evidence of PCR in this frame.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-047_pcr.mp4",
+          "window_start": 5948,
+          "window_end": 5968,
+          "key_frame": 5956,
+          "score": 0.843511,
+          "response": "{\n  \"label\": \"Unsure\",\n  \"confidence\": \"Low\",\n  \"reasons\": [\n    \"Posterior capsule is not clearly visualized; plane and contour cannot be confidently assessed\",\n    \"Smooth circular edge of an IOL optic is seen, which can mimic a tear margin but is not a discontinuity of the capsule\",\n    \"No definite red reflex cavity or sharply exposed posterior glow is identified\",\n    \"No lens fragment posterior to the capsule plane and no obvious radial tear or flap edges\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unclear\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"partial_view\"]\n  },\n  \"notes\": \"View dominated by a smooth IOL edge; the capsule itself is not delineated, preventing confirmation of integrity or rupture.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-047_pcr.mp4",
+          "window_start": 10729,
+          "window_end": 10749,
+          "key_frame": 10740,
+          "score": 0.786051,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Low\",\n  \"reasons\": [\n    \"Frame is non-diagnostic: large bubbles and glare obscure the posterior capsule\",\n    \"Posterior capsule cannot be visualized to assess continuity\",\n    \"No visible red reflex cavity, dropped fragment, or chamber deepening\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unassessable\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"bubbles\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Multiple air/visco bubbles dominate the view, preventing evaluation of the posterior capsule; thus classified as No per non-diagnostic frame rule.\"\n}"
+        },
+        {
+          "video_id": "catacomp-val-047_pcr.mp4",
+          "window_start": 8553,
+          "window_end": 8573,
+          "key_frame": 8554,
+          "score": 0.778538,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"reasons\": [\n    \"Posterior capsule is not visualized; view dominated by multiple large bubbles and corneal glare.\",\n    \"No identifiable discontinuity or tear edge of the posterior capsule is seen.\",\n    \"No secondary signs such as lens fragment drop, sharp posterior glow, or chamber deepening are evident.\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unassessable\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"present\",\n    \"view_obstruction\": [\"bubbles\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Non-diagnostic frame focused on anterior chamber with prominent bubbles; the posterior capsule plane cannot be assessed.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-048_pcr.mp4": {
+      "occurrences": [
+        {
+          "video_id": "catacomp-val-048_pcr.mp4",
+          "window_start": 327,
+          "window_end": 347,
+          "key_frame": 341,
+          "score": 0.504419,
+          "response": "{\n  \"label\": \"No\",\n  \"confidence\": \"Medium\",\n  \"reasons\": [\n    \"Smooth, concentric IOL optic edge visible; no irregular or missing capsular segment identified\",\n    \"No sharply defined posterior cavity or red reflex through a defect\",\n    \"No posterior displacement of lens fragments or deepened anterior chamber\"\n  ],\n  \"observations\": {\n    \"posterior_capsule_continuity\": \"unclear\",\n    \"radial_tears_or_folds\": false,\n    \"lens_fragment_drop\": false,\n    \"chamber_depth_change\": false,\n    \"red_reflex_abnormality\": false,\n    \"instrument_or_fluid_action\": \"none\",\n    \"view_obstruction\": [\"blur\", \"glare\", \"partial_view\"]\n  },\n  \"notes\": \"Capsule not clearly visualized, but findings are consistent with a smooth IOL edge and no secondary signs of PCR.\"\n}"
+        }
+      ]
+    },
+    "catacomp-val-049_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-050_pcr.mp4": {
+      "occurrences": []
+    },
+    "catacomp-val-051_pcr.mp4": {
+      "occurrences": []
+    }
+  }
+}
